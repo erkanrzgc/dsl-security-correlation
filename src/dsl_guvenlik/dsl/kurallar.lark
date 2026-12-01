@@ -1,0 +1,24 @@
+start: "rule" CNAME "{" sources "detect" detection ";" window group exclusions? alert "}"
+
+sources: "source" CNAME ("," CNAME)* ";"
+?detection: count | unique | condition | sequence | together
+count: "count" "(" event_ref ")" ">=" INT
+unique: "unique" "(" event_ref "," CNAME ")" ">=" INT
+condition: event_ref "where" predicate ("and" predicate)*
+sequence: "sequence" "(" event_ref "," event_ref ")" ">=" INT
+together: "all" "(" event_ref "," event_ref ")"
+event_ref: CNAME "." CNAME
+predicate: CNAME OP value
+?value: ESCAPED_STRING -> string
+      | INT -> integer
+window: "in" INT "s" ";"
+group: "by" CNAME ";"
+exclusions: "except" "src_ip" "in" "[" ESCAPED_STRING ("," ESCAPED_STRING)* "]" ";"
+alert: "then" "alert" ESCAPED_STRING ";"
+OP: "==" | "!=" | ">=" | "<=" | ">" | "<"
+
+%import common.CNAME
+%import common.INT
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS

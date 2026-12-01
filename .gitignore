@@ -9,10 +9,11 @@ venv/
 .ruff_cache/
 build/
 dist/
+outputs/
 *.egg-info/
-deneyler/evidenceforge/evidenceforge/
-deneyler/evidenceforge/run-*/
-deneyler/evidenceforge/spool/
-deneyler/evidenceforge/analiz_sonucu.json
+datasets/evidenceforge/evidenceforge/
+datasets/evidenceforge/run-*/
+datasets/evidenceforge/spool/
+datasets/evidenceforge/analiz_sonucu.json
 Thumbs.db
 .DS_Store

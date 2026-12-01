@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsl-guvenlik"
+version = "0.1.0"
+description = "Sentetik SSH kayıtları için DSL tabanlı tespit prototipi"
+requires-python = ">=3.12"
+dependencies = ["lark>=1.2,<2"]
+
+[project.scripts]
+dsl-guvenlik = "dsl_guvenlik.komut:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"dsl_guvenlik.dsl" = ["*.lark"]
